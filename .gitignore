@@ -1,0 +1,34 @@
+# Project instructions & AI tooling (jangan di-push)
+CLAUDE.md
+.claude/
+.cursor/
+.agents/
+skills-lock.json
+
+# Env
+**/.env
+**/.env.local
+
+# Node
+**/node_modules/
+**/dist/
+*.log
+
+# Flutter
+hangat-app/.dart_tool/
+hangat-app/build/
+hangat-app/.flutter-plugins
+hangat-app/.flutter-plugins-dependencies
+**/*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Screenshots scratch
+screenshots/_*.png
+
+# Build artifacts (lampirkan ke GitHub Release, jangan commit)
+*.apk
+*.aab
+.gstack/

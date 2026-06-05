@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hangat — Design System Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { DEFAULT: '#EA580C', dark: '#C2410C', soft: '#FFEDD5' },
+            accent: '#F59E0B', success: '#16A34A', warning: '#F59E0B',
+            danger: '#DC2626', info: '#0EA5E9',
+            background: '#FFF7ED', surface: '#FFFFFF', 'surface-alt': '#FAFAF9',
+            ink: '#1C1917', muted: '#78716C', line: '#E7E5E4',
+          },
+          fontFamily: { heading: ['Outfit', 'sans-serif'], body: ['Work Sans', 'sans-serif'] },
+          borderRadius: { sm: '8px', md: '12px', lg: '16px', xl: '20px' },
+          boxShadow: {
+            card: '0 2px 8px rgba(28,25,23,0.06)',
+            sheet: '0 -4px 24px rgba(28,25,23,0.10)',
+            cta: '0 4px 12px rgba(234,88,12,0.25)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Work Sans', sans-serif; }
+    h1,h2,h3,h4,.font-heading { font-family: 'Outfit', sans-serif; }
+    .swatch { transition: transform .2s; } .swatch:hover { transform: translateY(-2px); }
+    .bounce { transition: all .2s cubic-bezier(0.34,1.56,0.64,1); }
+    .bounce:active { transform: scale(.97); }
+    ::-webkit-scrollbar { width: 10px; } ::-webkit-scrollbar-thumb { background: #E7E5E4; border-radius: 999px; }
+  </style>
+</head>
+<body class="bg-background text-ink antialiased">
+
+  <!-- Header -->
+  <header class="border-b border-line bg-surface/80 backdrop-blur sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-primary grid place-items-center shadow-cta">
+          <i data-lucide="flame" class="text-white w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold leading-none">Hangat</h1>
+          <p class="text-xs text-muted mt-0.5">Design System Preview</p>
+        </div>
+      </div>
+      <span class="text-sm text-muted hidden sm:block">Makanan favorit, tiba selagi hangat</span>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-10 space-y-16">
+
+    <!-- COLORS -->
+    <section>
+      <h2 class="text-2xl font-bold mb-1">Color Tokens</h2>
+      <p class="text-muted mb-6">Palette "Hangat Orange" — warna primary dipakai hemat untuk CTA & highlight.</p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
+        <!-- swatches -->
+        <div class="swatch rounded-lg overflow-hidden shadow-card bg-surface">
+          <div class="h-20" style="background:#EA580C"></div>
+          <div class="p-3"><p class="font-medium text-sm">primary</p><p class="text-xs text-muted">#EA580C</p></div>
+        </div>
+        <div class="swatch rounded-lg overflow-hidden shadow-card bg-surface">
+          <div class="h-20" style="background:#C2410C"></div>
+          <div class="p-3"><p class="font-medium text-sm">primaryDark</p><p class="text-xs text-muted">#C2410C</p></div>
+        </div>
+        <div class="swatch rounded-lg overflow-hidden shadow-card bg-surface">
+          <div class="h-20" style="background:#FFEDD5"></div>
+          <div class="p-3"><p class="font-medium text-sm">primarySoft</p><p class="text-xs text-muted">#FFEDD5</p></div>
+        </div>
+        <div class="swatch rounded-lg overflow-hidden shadow-card bg-surface">
+          <div class="h-20" style="background:#F59E0B"></div>
+          <div class="p-3"><p class="font-medium text-sm">accent</p><p class="text-xs text-muted">#F59E0B</p></div>
+        </div>
+        <div class="swatch rounded-lg overflow-hidden shadow-card bg-surface">
+          <div class="h-20" style="background:#16A34A"></div>
+          <div class="p-3"><p class="font-medium text-sm">success</p><p class="text-xs text-muted">#16A34A</p></div>
+        </div>
+        <div class="swatch rounded-lg overflow-hidden shadow-card bg-surface">
+          <div class="h-20" style="background:#DC2626"></div>
+          <div class="p-3"><p class="font-medium text-sm">danger</p><p class="text-xs text-muted">#DC2626</p></div>
+        </div>
+        <div class="swatch rounded-lg overflow-hidden shadow-card bg-surface">
+          <div class="h-20" style="background:#0EA5E9"></div>
+          <div class="p-3"><p class="font-medium text-sm">info</p><p class="text-xs text-muted">#0EA5E9</p></div>
+        </div>
+        <div class="swatch rounded-lg overflow-hidden shadow-card bg-surface border border-line">
+          <div class="h-20" style="background:#FFF7ED"></div>
+          <div class="p-3"><p class="font-medium text-sm">background</p><p class="text-xs text-muted">#FFF7ED</p></div>
+        </div>
+        <div class="swatch rounded-lg overflow-hidden shadow-card bg-surface border border-line">
+          <div class="h-20" style="background:#FFFFFF"></div>
+          <div class="p-3"><p class="font-medium text-sm">surface</p><p class="text-xs text-muted">#FFFFFF</p></div>
+        </div>
+        <div class="swatch rounded-lg overflow-hidden shadow-card bg-surface">
+          <div class="h-20" style="background:#1C1917"></div>
+          <div class="p-3"><p class="font-medium text-sm">text</p><p class="text-xs text-muted">#1C1917</p></div>
+        </div>
+        <div class="swatch rounded-lg overflow-hidden shadow-card bg-surface">
+          <div class="h-20" style="background:#78716C"></div>
+          <div class="p-3"><p class="font-medium text-sm">textMuted</p><p class="text-xs text-muted">#78716C</p></div>
+        </div>
+        <div class="swatch rounded-lg overflow-hidden shadow-card bg-surface">
+          <div class="h-20" style="background:#E7E5E4"></div>
+          <div class="p-3"><p class="font-medium text-sm">border</p><p class="text-xs text-muted">#E7E5E4</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TYPOGRAPHY -->
+    <section>
+      <h2 class="text-2xl font-bold mb-1">Typography</h2>
+      <p class="text-muted mb-6">Outfit (heading) + Work Sans (body).</p>
+      <div class="bg-surface rounded-lg shadow-card p-6 space-y-4 divide-y divide-line">
+        <div><p class="text-xs text-muted mb-1">displayLg · Outfit 700 · 32px</p><p class="font-heading font-bold text-[32px] leading-tight">Lapar? Pesan sekarang</p></div>
+        <div class="pt-4"><p class="text-xs text-muted mb-1">h1 · Outfit 700 · 28px</p><h1 class="font-bold text-[28px]">Nasi Goreng Spesial</h1></div>
+        <div class="pt-4"><p class="text-xs text-muted mb-1">h3 · Outfit 600 · 20px</p><h3 class="font-semibold text-[20px]">Warung Bu Tini</h3></div>
+        <div class="pt-4"><p class="text-xs text-muted mb-1">bodyLg · Work Sans 400 · 16px</p><p class="text-[16px] leading-relaxed max-w-prose">Nasi goreng dengan bumbu rempah pilihan, telur mata sapi, dan kerupuk renyah. Disajikan selagi hangat.</p></div>
+        <div class="pt-4"><p class="text-xs text-muted mb-1">caption · Work Sans 400 · 12px</p><p class="text-[12px] text-muted">Estimasi tiba 25–35 menit · 1.2 km</p></div>
+      </div>
+    </section>
+
+    <!-- BUTTONS & CHIPS -->
+    <section>
+      <h2 class="text-2xl font-bold mb-6">Buttons, Chips & Status</h2>
+      <div class="bg-surface rounded-lg shadow-card p-6 space-y-6">
+        <div class="flex flex-wrap items-center gap-3">
+          <button class="bounce bg-primary text-white font-semibold px-6 py-3 rounded-xl shadow-cta flex items-center gap-2"><i data-lucide="shopping-bag" class="w-5 h-5"></i> Pesan Sekarang</button>
+          <button class="bounce bg-primary-soft text-primary-dark font-semibold px-6 py-3 rounded-xl">Tambah ke Keranjang</button>
+          <button class="bounce border border-line bg-surface text-ink font-medium px-6 py-3 rounded-xl">Lihat Menu</button>
+          <button class="bounce text-primary font-semibold px-3 py-3">Selengkapnya</button>
+        </div>
+        <!-- category chips -->
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-primary text-white text-sm font-medium px-4 py-2 rounded-full">Semua</span>
+          <span class="bg-surface border border-line text-ink text-sm px-4 py-2 rounded-full">Nasi</span>
+          <span class="bg-surface border border-line text-ink text-sm px-4 py-2 rounded-full">Mie & Bakso</span>
+          <span class="bg-surface border border-line text-ink text-sm px-4 py-2 rounded-full">Minuman</span>
+          <span class="bg-surface border border-line text-ink text-sm px-4 py-2 rounded-full">Dessert</span>
+        </div>
+        <!-- status badges -->
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs font-medium px-3 py-1.5 rounded-full" style="background:#F1F5F9;color:#78716C">● Menunggu</span>
+          <span class="text-xs font-medium px-3 py-1.5 rounded-full" style="background:#E0F2FE;color:#0369A1">● Dikonfirmasi</span>
+          <span class="text-xs font-medium px-3 py-1.5 rounded-full" style="background:#FEF3C7;color:#B45309">● Dipersiapkan</span>
+          <span class="text-xs font-medium px-3 py-1.5 rounded-full" style="background:#DCFCE7;color:#15803D">● Tiba</span>
+          <span class="text-xs font-medium px-3 py-1.5 rounded-full" style="background:#FEE2E2;color:#B91C1C">● Dibatalkan</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATUS STEPPER -->
+    <section>
+      <h2 class="text-2xl font-bold mb-6">Order Status Stepper</h2>
+      <div class="bg-surface rounded-lg shadow-card p-6">
+        <div class="flex items-center">
+          <!-- step done -->
+          <div class="flex flex-col items-center gap-2 w-20">
+            <div class="w-9 h-9 rounded-full bg-success grid place-items-center"><i data-lucide="check" class="w-5 h-5 text-white"></i></div>
+            <span class="text-xs text-center font-medium">Dikonfirmasi</span>
+          </div>
+          <div class="flex-1 h-1 bg-success rounded-full"></div>
+          <div class="flex flex-col items-center gap-2 w-20">
+            <div class="w-9 h-9 rounded-full bg-primary grid place-items-center ring-4 ring-primary-soft"><i data-lucide="chef-hat" class="w-5 h-5 text-white"></i></div>
+            <span class="text-xs text-center font-medium text-primary">Dipersiapkan</span>
+          </div>
+          <div class="flex-1 h-1 bg-line rounded-full"></div>
+          <div class="flex flex-col items-center gap-2 w-20">
+            <div class="w-9 h-9 rounded-full bg-line grid place-items-center"><i data-lucide="bike" class="w-5 h-5 text-muted"></i></div>
+            <span class="text-xs text-center text-muted">Dijemput</span>
+          </div>
+          <div class="flex-1 h-1 bg-line rounded-full"></div>
+          <div class="flex flex-col items-center gap-2 w-20">
+            <div class="w-9 h-9 rounded-full bg-line grid place-items-center"><i data-lucide="home" class="w-5 h-5 text-muted"></i></div>
+            <span class="text-xs text-center text-muted">Tiba</span>
+          </div>
+        </div>
+        <div class="mt-6 flex items-center justify-between bg-primary-soft rounded-md p-4">
+          <div class="flex items-center gap-3">
+            <i data-lucide="clock" class="w-5 h-5 text-primary-dark"></i>
+            <div><p class="text-sm font-semibold text-primary-dark">Estimasi tiba 18 menit lagi</p><p class="text-xs text-primary-dark/70">Pesananmu sedang dimasak</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARDS -->
+    <section>
+      <h2 class="text-2xl font-bold mb-6">Menu & Restaurant Cards</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <!-- Restaurant card -->
+        <div class="bounce bg-surface rounded-lg shadow-card overflow-hidden cursor-pointer">
+          <div class="h-36 bg-gradient-to-br from-primary/20 to-accent/20 relative">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" alt="Warung" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+            <span class="absolute top-3 left-3 bg-surface/95 text-xs font-medium px-2.5 py-1 rounded-full flex items-center gap-1"><i data-lucide="star" class="w-3.5 h-3.5 text-accent fill-accent"></i> 4.8</span>
+            <span class="absolute top-3 right-3 bg-success text-white text-xs font-medium px-2.5 py-1 rounded-full">Buka</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-semibold text-[18px]">Warung Bu Tini</h3>
+            <p class="text-sm text-muted mt-0.5">Masakan Rumahan · Nasi</p>
+            <div class="flex items-center gap-3 mt-3 text-xs text-muted">
+              <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> 1.2 km</span>
+              <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 25 mnt</span>
+              <span class="flex items-center gap-1 text-success font-medium"><i data-lucide="bike" class="w-3.5 h-3.5"></i> Rp 5.000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menu item card -->
+        <div class="bounce bg-surface rounded-lg shadow-card overflow-hidden cursor-pointer">
+          <div class="h-36 bg-gradient-to-br from-primary/20 to-accent/20 relative">
+            <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=600&q=80" alt="Nasi Goreng" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+            <span class="absolute top-3 left-3 bg-danger text-white text-xs font-bold px-2.5 py-1 rounded-full">PROMO 20%</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-semibold text-[18px]">Nasi Goreng Spesial</h3>
+            <p class="text-sm text-muted mt-0.5 line-clamp-2">Telur, ayam suwir, kerupuk, acar segar</p>
+            <div class="flex items-center justify-between mt-3">
+              <div class="flex items-baseline gap-2">
+                <span class="font-heading font-bold text-primary text-[18px]">Rp 20.000</span>
+                <span class="text-xs text-muted line-through">Rp 25.000</span>
+              </div>
+              <button class="bounce w-9 h-9 rounded-full bg-primary grid place-items-center shadow-cta"><i data-lucide="plus" class="w-5 h-5 text-white"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Promo banner card -->
+        <div class="bounce rounded-lg shadow-cta overflow-hidden cursor-pointer relative bg-gradient-to-br from-primary to-primary-dark text-white p-5 flex flex-col justify-between min-h-[180px]">
+          <div>
+            <span class="bg-white/20 text-xs font-medium px-2.5 py-1 rounded-full">Promo Hari Ini</span>
+            <h3 class="font-heading font-bold text-[24px] mt-3 leading-tight">Gratis Ongkir<br/>min. Rp 30.000</h3>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-medium bg-white/15 px-3 py-1.5 rounded-md">Kode: HANGAT</span>
+            <i data-lucide="arrow-right" class="w-6 h-6"></i>
+          </div>
+          <i data-lucide="ticket-percent" class="w-28 h-28 absolute -right-4 -bottom-4 text-white/10"></i>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- HOME SCREEN MOCKUP -->
+    <section>
+      <h2 class="text-2xl font-bold mb-6">Home Screen — Komposisi Mobile</h2>
+      <div class="flex justify-center">
+        <!-- phone frame -->
+        <div class="w-[375px] bg-background rounded-[36px] border-8 border-ink shadow-2xl overflow-hidden">
+          <!-- status bar -->
+          <div class="bg-background px-6 pt-3 pb-1 flex justify-between items-center text-xs font-medium">
+            <span>9:41</span>
+            <div class="flex gap-1 items-center"><i data-lucide="signal" class="w-3.5 h-3.5"></i><i data-lucide="wifi" class="w-3.5 h-3.5"></i><i data-lucide="battery-full" class="w-4 h-4"></i></div>
+          </div>
+          <div class="h-[600px] overflow-y-auto pb-20">
+            <!-- greeting + location -->
+            <div class="px-5 pt-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-xs text-muted flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-primary"></i> Dikirim ke</p>
+                  <p class="font-heading font-semibold text-[16px] flex items-center gap-1">Rumah <i data-lucide="chevron-down" class="w-4 h-4"></i></p>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-primary-soft grid place-items-center"><i data-lucide="bell" class="w-5 h-5 text-primary-dark"></i></div>
+              </div>
+              <h1 class="font-heading font-bold text-[24px] mt-4">Lapar, Andi? 👋</h1>
+              <!-- search -->
+              <div class="mt-3 bg-surface rounded-xl shadow-card flex items-center gap-3 px-4 py-3">
+                <i data-lucide="search" class="w-5 h-5 text-muted"></i>
+                <span class="text-sm text-muted">Cari restoran atau menu...</span>
+              </div>
+            </div>
+            <!-- promo banner -->
+            <div class="px-5 mt-4">
+              <div class="rounded-lg bg-gradient-to-br from-primary to-primary-dark text-white p-4 relative overflow-hidden">
+                <span class="bg-white/20 text-[10px] font-medium px-2 py-0.5 rounded-full">Promo</span>
+                <h3 class="font-heading font-bold text-[18px] mt-2">Gratis Ongkir Hari Ini</h3>
+                <p class="text-xs text-white/80 mt-0.5">min. pembelian Rp 30.000</p>
+                <i data-lucide="ticket-percent" class="w-20 h-20 absolute -right-2 -bottom-2 text-white/10"></i>
+              </div>
+            </div>
+            <!-- categories -->
+            <div class="mt-5">
+              <div class="flex gap-3 px-5 overflow-x-auto pb-1">
+                <div class="flex flex-col items-center gap-1.5 shrink-0">
+                  <div class="w-14 h-14 rounded-2xl bg-primary grid place-items-center shadow-cta"><i data-lucide="utensils" class="w-6 h-6 text-white"></i></div>
+                  <span class="text-xs font-medium">Semua</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 shrink-0">
+                  <div class="w-14 h-14 rounded-2xl bg-surface shadow-card grid place-items-center"><i data-lucide="cooking-pot" class="w-6 h-6 text-primary"></i></div>
+                  <span class="text-xs text-muted">Nasi</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 shrink-0">
+                  <div class="w-14 h-14 rounded-2xl bg-surface shadow-card grid place-items-center"><i data-lucide="soup" class="w-6 h-6 text-primary"></i></div>
+                  <span class="text-xs text-muted">Bakso</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 shrink-0">
+                  <div class="w-14 h-14 rounded-2xl bg-surface shadow-card grid place-items-center"><i data-lucide="coffee" class="w-6 h-6 text-primary"></i></div>
+                  <span class="text-xs text-muted">Minuman</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 shrink-0">
+                  <div class="w-14 h-14 rounded-2xl bg-surface shadow-card grid place-items-center"><i data-lucide="ice-cream" class="w-6 h-6 text-primary"></i></div>
+                  <span class="text-xs text-muted">Dessert</span>
+                </div>
+              </div>
+            </div>
+            <!-- nearby -->
+            <div class="px-5 mt-6">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-heading font-semibold text-[18px]">Terdekat</h3>
+                <span class="text-sm text-primary font-medium">Lihat semua</span>
+              </div>
+              <div class="space-y-3">
+                <div class="bg-surface rounded-lg shadow-card p-3 flex gap-3 bounce">
+                  <div class="w-20 h-20 rounded-md bg-primary-soft overflow-hidden shrink-0">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=300&q=80" class="w-full h-full object-cover" onerror="this.style.display='none'"/>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <h4 class="font-heading font-semibold text-[16px]">Warung Bu Tini</h4>
+                    <p class="text-xs text-muted">Masakan Rumahan</p>
+                    <div class="flex items-center gap-2 mt-2 text-xs text-muted">
+                      <span class="flex items-center gap-0.5 text-accent font-medium"><i data-lucide="star" class="w-3.5 h-3.5 fill-accent"></i>4.8</span>
+                      <span>·</span><span>1.2 km</span><span>·</span><span class="text-success font-medium">Rp 5rb</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-surface rounded-lg shadow-card p-3 flex gap-3 bounce">
+                  <div class="w-20 h-20 rounded-md bg-primary-soft overflow-hidden shrink-0">
+                    <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=300&q=80" class="w-full h-full object-cover" onerror="this.style.display='none'"/>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <h4 class="font-heading font-semibold text-[16px]">Bakso Pak Kumis</h4>
+                    <p class="text-xs text-muted">Bakso · Mie</p>
+                    <div class="flex items-center gap-2 mt-2 text-xs text-muted">
+                      <span class="flex items-center gap-0.5 text-accent font-medium"><i data-lucide="star" class="w-3.5 h-3.5 fill-accent"></i>4.6</span>
+                      <span>·</span><span>2.0 km</span><span>·</span><span class="text-success font-medium">Rp 10rb</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- bottom nav -->
+          <div class="bg-surface border-t border-line px-6 py-3 flex justify-between items-center shadow-sheet -mt-16 relative">
+            <div class="flex flex-col items-center gap-1 text-primary"><i data-lucide="house" class="w-6 h-6"></i><span class="text-[10px] font-medium">Beranda</span></div>
+            <div class="flex flex-col items-center gap-1 text-muted"><i data-lucide="search" class="w-6 h-6"></i><span class="text-[10px]">Cari</span></div>
+            <div class="flex flex-col items-center gap-1 text-muted relative">
+              <div class="w-12 h-12 rounded-full bg-primary grid place-items-center shadow-cta -mt-6"><i data-lucide="shopping-bag" class="w-6 h-6 text-white"></i></div>
+              <span class="absolute -top-8 right-1 bg-danger text-white text-[10px] font-bold w-5 h-5 rounded-full grid place-items-center">2</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 text-muted"><i data-lucide="receipt" class="w-6 h-6"></i><span class="text-[10px]">Pesanan</span></div>
+            <div class="flex flex-col items-center gap-1 text-muted"><i data-lucide="user" class="w-6 h-6"></i><span class="text-[10px]">Profil</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-sm text-muted pt-8 border-t border-line">
+      Hangat Design System · ui-ux-pro-max · Outfit + Work Sans · #EA580C
+    </footer>
+  </main>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>

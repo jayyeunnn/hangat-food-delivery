@@ -1,0 +1,219 @@
+// Hangat — Prisma schema
+// Harga disimpan sebagai Int (rupiah) untuk hindari floating-point error.
+// ID pakai cuid() — lebih pendek & URL-safe.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL") // pooler (pgbouncer) untuk runtime
+  directUrl = env("DIRECT_URL")   // direct connection untuk migrate/introspect
+}
+
+enum Role {
+  CUSTOMER
+  RESTAURANT
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PREPARING
+  PICKED_UP
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum PromoType {
+  PERCENTAGE
+  FIXED
+  FREE_DELIVERY
+}
+
+model User {
+  id           String   @id @default(cuid())
+  firebase_uid String   @unique
+  name         String
+  phone        String   @unique
+  email        String?
+  avatar_url   String?
+  fcm_token    String?
+  role         Role     @default(CUSTOMER)
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+
+  restaurants  Restaurant[] @relation("RestaurantOwner")
+  addresses    Address[]
+  orders       Order[]      @relation("CustomerOrders")
+  driver_orders Order[]     @relation("DriverOrders")
+  reviews      Review[]
+
+  @@map("users")
+}
+
+model Restaurant {
+  id            String   @id @default(cuid())
+  owner_id      String
+  name          String
+  description   String?
+  image_url     String?
+  address       String
+  latitude      Float
+  longitude     Float
+  is_open       Boolean  @default(true)
+  rating        Float    @default(0)
+  total_reviews Int      @default(0)
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+
+  owner       User           @relation("RestaurantOwner", fields: [owner_id], references: [id], onDelete: Cascade)
+  categories  MenuCategory[]
+  menu_items  MenuItem[]
+  orders      Order[]
+  reviews     Review[]
+
+  @@index([owner_id])
+  @@index([latitude, longitude])
+  @@map("restaurants")
+}
+
+model MenuCategory {
+  id            String @id @default(cuid())
+  restaurant_id String
+  name          String
+  sort_order    Int    @default(0)
+
+  restaurant Restaurant @relation(fields: [restaurant_id], references: [id], onDelete: Cascade)
+  menu_items MenuItem[]
+
+  @@index([restaurant_id])
+  @@map("menu_categories")
+}
+
+model MenuItem {
+  id            String   @id @default(cuid())
+  restaurant_id String
+  category_id   String?
+  name          String
+  description   String?
+  price         Int
+  image_url     String?
+  is_available  Boolean  @default(true)
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+
+  restaurant Restaurant    @relation(fields: [restaurant_id], references: [id], onDelete: Cascade)
+  category   MenuCategory? @relation(fields: [category_id], references: [id], onDelete: SetNull)
+  order_items OrderItem[]
+
+  @@index([restaurant_id])
+  @@index([category_id])
+  @@map("menu_items")
+}
+
+model Address {
+  id         String  @id @default(cuid())
+  user_id    String
+  label      String
+  address    String
+  latitude   Float
+  longitude  Float
+  is_default Boolean @default(false)
+
+  user   User    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  orders Order[]
+
+  @@index([user_id])
+  @@map("addresses")
+}
+
+model Order {
+  id                String        @id @default(cuid())
+  customer_id       String
+  restaurant_id     String
+  driver_id         String?
+  address_id        String
+  status            OrderStatus   @default(PENDING)
+  total_price       Int
+  delivery_fee      Int           @default(0)
+  discount          Int           @default(0)
+  promo_code        String?
+  notes             String?
+  payment_method    String
+  payment_status    PaymentStatus @default(PENDING)
+  midtrans_order_id String?
+  created_at        DateTime      @default(now())
+  updated_at        DateTime      @updatedAt
+
+  customer   User       @relation("CustomerOrders", fields: [customer_id], references: [id])
+  driver     User?      @relation("DriverOrders", fields: [driver_id], references: [id])
+  restaurant Restaurant @relation(fields: [restaurant_id], references: [id])
+  address    Address    @relation(fields: [address_id], references: [id])
+  items      OrderItem[]
+  review     Review?
+
+  @@index([customer_id])
+  @@index([restaurant_id])
+  @@index([driver_id])
+  @@index([status])
+  @@map("orders")
+}
+
+model OrderItem {
+  id           String  @id @default(cuid())
+  order_id     String
+  menu_item_id String
+  name         String
+  price        Int
+  quantity     Int
+  notes        String?
+
+  order     Order    @relation(fields: [order_id], references: [id], onDelete: Cascade)
+  menu_item MenuItem @relation(fields: [menu_item_id], references: [id])
+
+  @@index([order_id])
+  @@map("order_items")
+}
+
+model Review {
+  id            String   @id @default(cuid())
+  order_id      String   @unique
+  customer_id   String
+  restaurant_id String
+  rating        Int
+  comment       String?
+  created_at    DateTime @default(now())
+
+  order      Order      @relation(fields: [order_id], references: [id], onDelete: Cascade)
+  customer   User       @relation(fields: [customer_id], references: [id])
+  restaurant Restaurant @relation(fields: [restaurant_id], references: [id], onDelete: Cascade)
+
+  @@index([restaurant_id])
+  @@index([customer_id])
+  @@map("reviews")
+}
+
+model Promo {
+  id         String    @id @default(cuid())
+  code       String    @unique
+  type       PromoType
+  value      Int
+  min_order  Int       @default(0)
+  max_uses   Int?
+  used_count Int       @default(0)
+  expires_at DateTime?
+  is_active  Boolean   @default(true)
+  created_at DateTime  @default(now())
+
+  @@map("promos")
+}
